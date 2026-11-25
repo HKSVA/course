@@ -3,6 +3,7 @@
  'use strict';
  const $=s=>document.querySelector(s), modal=$('#purchase'), form=$('#order-form');
  if(!modal||!form)return;
+ const standalone=document.body.dataset.registrationPage==='true';
  const submit=form.querySelector('button[type="submit"]'), next=$('#wizard-next'), back=$('#wizard-back');
  const titles=['選擇你的參與方式','揀好場次，一起參與。','填寫參加者資料','核對你的訂單','付款及上載單據'];
  const labels=['選擇體驗','場次及數量','參加者','核對訂單','付款單據'];
@@ -34,27 +35,27 @@
   const progress=$('#progress');progress.replaceChildren();labels.forEach((label,i)=>{const x=document.createElement('span');x.textContent=String(i+1).padStart(2,'0')+' '+label;x.classList.toggle('active',i<=n);if(i===n)x.setAttribute('aria-current','step');progress.append(x)});
   next.hidden=n===0||n>=3||completed;submit.hidden=n<3||completed;back.hidden=n===0||completed;
   if(n===3)summary();$('#checkout-scroll').scrollTop=0;
-  if(modal.open)$('#purchase-title').focus();
+  if(modal.open||standalone){$('#purchase-title').focus();if(standalone)window.scrollTo({top:0,behavior:'instant'});}
  }
  function choose(sku){
   if(sku==='classes'||sku==='live'){if(!$('#pass').disabled&&$('#pass').checked){$('#pass').checked=false;$('#pass').dispatchEvent(new Event('change',{bubbles:true}))}$('#checkout-poster').src='assets/'+(sku==='classes'?'02_J-Arie.png':'live-1.jpg');return}
   const c=input(sku);if(c&&!c.disabled){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));$('#checkout-poster').src='assets/'+images[sku]}
  }
  function open(sku,origin){
-  returnFocus=origin;modal.showModal();$('#order-box').hidden=false;
+  returnFocus=origin;if(!standalone)modal.showModal();$('#order-box').hidden=false;
   const cfg=window.FESTIVAL_CONFIG||{},ready=cfg.salesEnabled&&/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(cfg.endpoint||'');
   $('#checkout-unavailable').hidden=!!ready;
   if(completed){go(5);return}
   if(!$('#checkout-payment').hidden){go(4);return}
   // An existing draft/hold belongs to this customer: don't replace its choice through an entry CTA.
   let saved;try{saved=JSON.parse(sessionStorage.getItem('festival_reservation_v1')||'null')}catch(_){}
-  if(saved){go(saved.editing?1:step);return}
+  if(saved){go(saved.editing||!saved.expiresAt?1:step);return}
   if(sku){choose(sku);go(1)}else go(0);
  }
- function close(){modal.close();returnFocus?.focus()}
+ function close(){if(standalone){const url=new URL('/festival/',location.origin);const qs=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid'].forEach(k=>{if(qs.has(k))url.searchParams.set(k,qs.get(k))});url.hash='tickets';location.href=url.href;return;}modal.close();returnFocus?.focus()}
  document.querySelectorAll('[data-entry]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();open(b.dataset.entry,b)}));
  document.querySelectorAll('[data-experience]').forEach(b=>b.addEventListener('click',()=>{choose(b.dataset.experience);go(1)}));
- $('#close-modal').addEventListener('click',close);modal.addEventListener('cancel',e=>{e.preventDefault();close()});
+ $('#close-modal').addEventListener('click',e=>{e.preventDefault();close()});if(!standalone)modal.addEventListener('cancel',e=>{e.preventDefault();close()});
  next.addEventListener('click',()=>{
   if(step===1){if(!selected().length){$('#order-message').textContent='請先選擇門票或課堂。';return}$('#order-message').textContent='';go(2)}
   else if(step===2){const invalid=[...document.querySelectorAll('[data-step="2"] input')].find(x=>!x.disabled&&!x.checkValidity());if(invalid){invalid.reportValidity();return}$('#order-message').textContent='';go(3)}
@@ -66,4 +67,5 @@
  document.querySelectorAll('.class-choice,#pass,[data-quantity]').forEach(c=>c.addEventListener('change',()=>{const sku=c.id==='pass'?'CREATOR_PASS':c.dataset.quantity||c.value;if(images[sku])$('#checkout-poster').src='assets/'+images[sku]}));
  window.addEventListener('festival:hold',()=>go(4));window.addEventListener('festival:edit',()=>go(1));window.addEventListener('festival:complete',()=>{completed=true;go(5)});
  go($('#checkout-payment').hidden?0:4);
+ if(standalone){const wanted=new URLSearchParams(location.search).get('ticket')||'';const valid=wanted==='classes'||wanted==='live'||Object.prototype.hasOwnProperty.call(window.FESTIVAL_PROGRAMS||{},wanted);open(valid?wanted:'',null);}
 })();

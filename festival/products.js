@@ -141,7 +141,7 @@ const FESTIVAL_PROGRAMS = {
 function festivalEducationPrices(code){
  const classes=['D1_VOCAL','D1_SONGWRITING','D1_LYRIC','D2_VOCAL_SCIENCE','D2_PERFORMANCE','D2_HARMONY'];
  if(code==='STUDENT')return Object.assign(Object.fromEntries(classes.map(sku=>[sku,200])),{DAY1_PASS:990,DAY2_PASS:990,CREATOR_PASS:1980,DAY3_CONCERT:190,DAY3_FINAL:190,DAY3_FULLPASS:380});
- if(['CUHK','BUHK','CITYU'].includes(code))return Object.assign(Object.fromEntries(classes.map(sku=>[sku,240])),{DAY1_PASS:1188,DAY2_PASS:1188,CREATOR_PASS:2376});
+ if(['CUHK','BUHK','CITYU','HANGOUT'].includes(code))return Object.assign(Object.fromEntries(classes.map(sku=>[sku,240])),{DAY1_PASS:1188,DAY2_PASS:1188,CREATOR_PASS:2376});
  return null;
 }
 function festivalQuote(products, quantities, coupon) {

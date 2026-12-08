@@ -3,7 +3,8 @@ const FESTIVAL_PROGRAMS = {
   "name": "創作人 PASS ·《全民造歌》",
   "date": "2026年12月11–12日",
   "time": "兩日完整體驗",
-  "price": 2772,
+  "price": 2960,
+  "originalPrice": 3960,
   "venue": "柏斯音樂廳 · 銅鑼灣時代廣場9樓半",
   "detail": "包括六堂公開課、四節《全民造歌》創作環節及兩場 MUSIC LIVE",
   "venueMap": "https://maps.app.goo.gl/kYTCdpzytshsRXSa8",
@@ -121,7 +122,8 @@ const FESTIVAL_PROGRAMS = {
   "name": "DAY 1 寫歌 PASS",
   "date": "2026年12月11日（五）",
   "time": "10:00–17:30 · MUSIC LIVE 19:00",
-  "price": 1980,
+  "price": 1580,
+  "originalPrice": 1980,
   "venue": "柏斯音樂廳 · 銅鑼灣時代廣場9樓半",
   "detail": "包括當日3堂公開課、2節《全民造歌》共創、1場MUSIC LIVE及1張Parsons Coffee飲品券；不包括另一天及12月13日節目。",
   "venueMap": "https://maps.app.goo.gl/kYTCdpzytshsRXSa8",
@@ -131,7 +133,8 @@ const FESTIVAL_PROGRAMS = {
   "name": "DAY 2 造歌 PASS",
   "date": "2026年12月12日（六）",
   "time": "10:00–17:30 · MUSIC LIVE 18:00",
-  "price": 1980,
+  "price": 1580,
+  "originalPrice": 1980,
   "venue": "柏斯音樂廳 · 銅鑼灣時代廣場9樓半",
   "detail": "包括當日3堂公開課、2節《全民造歌》共創、1場MUSIC LIVE及1張Parsons Coffee飲品券；不包括另一天及12月13日節目。",
   "venueMap": "https://maps.app.goo.gl/kYTCdpzytshsRXSa8",
@@ -141,7 +144,7 @@ const FESTIVAL_PROGRAMS = {
 function festivalEducationPrices(code){
  const classes=['D1_VOCAL','D1_SONGWRITING','D1_LYRIC','D2_VOCAL_SCIENCE','D2_PERFORMANCE','D2_HARMONY'];
  if(code==='STUDENT')return Object.assign(Object.fromEntries(classes.map(sku=>[sku,200])),{DAY1_PASS:990,DAY2_PASS:990,CREATOR_PASS:1980,DAY3_CONCERT:190,DAY3_FINAL:190,DAY3_FULLPASS:380});
- if(['CUHK','BUHK','CITYU','HANGOUT','HKUST'].includes(code))return Object.assign(Object.fromEntries(classes.map(sku=>[sku,240])),{DAY1_PASS:1188,DAY2_PASS:1188,CREATOR_PASS:2376});
+ if(['CUHK','BUHK','CITYU','HANGOUT','HKUST','HKMU','EDU','U60'].includes(code))return Object.assign(Object.fromEntries(classes.map(sku=>[sku,240])),{DAY1_PASS:1188,DAY2_PASS:1188,CREATOR_PASS:2376});
  return null;
 }
 function festivalQuote(products, quantities, coupon) {
@@ -153,7 +156,7 @@ function festivalQuote(products, quantities, coupon) {
  if(partner&&!products.some(sku=>['CREATOR_PASS','DAY1_PASS','DAY2_PASS'].includes(sku)))throw Error('此優惠碼只適用於兩日創作人PASS及DAY 1、DAY 2單日PASS。');
  if(education&&!products.some(sku=>Object.prototype.hasOwnProperty.call(education,sku)))throw Error('此優惠碼不適用於所選門票。');
  const eligible=['DAY3_FINAL','DAY3_CONCERT','DAY3_FULLPASS'];
- const lines=products.map(sku=>{const p=FESTIVAL_PROGRAMS[sku],q=Number(quantities[sku]);if(!p||!Number.isInteger(q)||q<1||q>6)throw Error('每個項目可選1至6份。');const gross=p.price*q,discount=education&&Object.prototype.hasOwnProperty.call(education,sku)?gross-education[sku]*q:battle&&sku==='DAY3_FULLPASS'?170*Math.min(q,4):partner&&['DAY1_PASS','DAY2_PASS'].includes(sku)?495*q:partner&&sku==='CREATOR_PASS'?Math.max(0,gross-2772*q):student&&studentEligible.includes(sku)?Math.round(gross/4):support&&eligible.includes(sku)?Math.round(gross/10):code&&!support&&!student&&!battle&&!partner&&!education&&sku==='DAY3_FINAL'?190*Math.min(q,2):0;return {sku,q,gross,discount,amount:gross-discount};});
+ const lines=products.map(sku=>{const p=FESTIVAL_PROGRAMS[sku],q=Number(quantities[sku]);if(!p||!Number.isInteger(q)||q<1||q>6)throw Error('每個項目可選1至6份。');const gross=p.price*q,discount=education&&Object.prototype.hasOwnProperty.call(education,sku)?gross-education[sku]*q:battle&&sku==='DAY3_FULLPASS'?170*Math.min(q,4):partner&&['DAY1_PASS','DAY2_PASS'].includes(sku)?gross-1485*q:partner&&sku==='CREATOR_PASS'?Math.max(0,gross-2772*q):student&&studentEligible.includes(sku)?gross-({DAY1_PASS:1485,DAY2_PASS:1485,DAY3_FULLPASS:510}[sku])*q:support&&eligible.includes(sku)?Math.round(gross/10):code&&!support&&!student&&!battle&&!partner&&!education&&sku==='DAY3_FINAL'?190*Math.min(q,2):0;return {sku,q,gross,discount,amount:gross-discount};});
  if(support&&lines.filter(l=>eligible.includes(l.sku)).reduce((n,l)=>n+l.q,0)<4)throw Error('SUPPORTME須同一訂單購買合共4張或以上12月13日門票（單場或全日票均可）。');
  return {coupon:code,gross:lines.reduce((n,l)=>n+l.gross,0),discount:lines.reduce((n,l)=>n+l.discount,0),amount:lines.reduce((n,l)=>n+l.amount,0),lines};
 }

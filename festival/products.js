@@ -148,16 +148,17 @@ function festivalEducationPrices(code){
  return null;
 }
 function festivalQuantityLimit(sku){return ['DAY3_FINAL','DAY3_CONCERT','DAY3_FULLPASS'].includes(sku)?10:6;}
+function festivalTuneinClass(sku){return ['D1_VOCAL','D1_SONGWRITING','D1_LYRIC','D2_VOCAL_SCIENCE','D2_PERFORMANCE','D2_HARMONY'].includes(sku);}
 function festivalQuote(products, quantities, coupon) {
  const code=String(coupon||'').trim().toUpperCase(),support=code==='SUPPORTME',student=code==='SVA1DAY',battle=code==='BATTLEDAY',partner=['CPLUS','TUNEIN','PORTAL','PARSONS'].includes(code),studentEligible=['DAY1_PASS','DAY2_PASS','DAY3_FULLPASS'],education=festivalEducationPrices(code);
  if(code&&!support&&!student&&!battle&&!partner&&!education&&!(/^CB26-\d{4}$/.test(code)))throw Error('優惠碼無效。');
  if(code&&!support&&!student&&!battle&&!partner&&!education&&!products.includes('DAY3_FINAL'))throw Error('此優惠碼只適用於總決賽單場票。');
  if(student&&!products.some(sku=>studentEligible.includes(sku)))throw Error('此優惠碼只適用於DAY 1、DAY 2單日PASS及12月13日全日票。');
  if(battle&&!products.includes('DAY3_FULLPASS'))throw Error('BATTLEDAY只適用於12月13日全日票。');
- if(partner&&!products.some(sku=>['CREATOR_PASS','DAY1_PASS','DAY2_PASS'].includes(sku)))throw Error('此優惠碼只適用於兩日創作人PASS及DAY 1、DAY 2單日PASS。');
+ if(partner&&!products.some(sku=>['CREATOR_PASS','DAY1_PASS','DAY2_PASS'].includes(sku)||(code==='TUNEIN'&&festivalTuneinClass(sku))))throw Error('此優惠碼只適用於兩日創作人PASS及DAY 1、DAY 2單日PASS。');
  if(education&&!products.some(sku=>Object.prototype.hasOwnProperty.call(education,sku)))throw Error('此優惠碼不適用於所選門票。');
  const eligible=['DAY3_FINAL','DAY3_CONCERT','DAY3_FULLPASS'];
- const lines=products.map(sku=>{const p=FESTIVAL_PROGRAMS[sku],q=Number(quantities[sku]);if(!p||!Number.isInteger(q)||q<1||q>festivalQuantityLimit(sku))throw Error('此票種每單可選1至'+festivalQuantityLimit(sku)+'份。');const gross=p.price*q,discount=education&&Object.prototype.hasOwnProperty.call(education,sku)?gross-education[sku]*q:battle&&sku==='DAY3_FULLPASS'?170*Math.min(q,4):partner&&['DAY1_PASS','DAY2_PASS'].includes(sku)?gross-1485*q:partner&&sku==='CREATOR_PASS'?Math.max(0,gross-2772*q):student&&studentEligible.includes(sku)?gross-({DAY1_PASS:1485,DAY2_PASS:1485,DAY3_FULLPASS:510}[sku])*q:support&&eligible.includes(sku)?Math.round(gross/10):code&&!support&&!student&&!battle&&!partner&&!education&&sku==='DAY3_FINAL'?190*Math.min(q,2):0;return {sku,q,gross,discount,amount:gross-discount};});
+ const lines=products.map(sku=>{const p=FESTIVAL_PROGRAMS[sku],q=Number(quantities[sku]);if(!p||!Number.isInteger(q)||q<1||q>festivalQuantityLimit(sku))throw Error('此票種每單可選1至'+festivalQuantityLimit(sku)+'份。');const gross=p.price*q,discount=code==='TUNEIN'&&festivalTuneinClass(sku)?100*q:education&&Object.prototype.hasOwnProperty.call(education,sku)?gross-education[sku]*q:battle&&sku==='DAY3_FULLPASS'?170*Math.min(q,4):partner&&['DAY1_PASS','DAY2_PASS'].includes(sku)?gross-1485*q:partner&&sku==='CREATOR_PASS'?Math.max(0,gross-2772*q):student&&studentEligible.includes(sku)?gross-({DAY1_PASS:1485,DAY2_PASS:1485,DAY3_FULLPASS:510}[sku])*q:support&&eligible.includes(sku)?Math.round(gross/10):code&&!support&&!student&&!battle&&!partner&&!education&&sku==='DAY3_FINAL'?190*Math.min(q,2):0;return {sku,q,gross,discount,amount:gross-discount};});
  if(support&&lines.filter(l=>eligible.includes(l.sku)).reduce((n,l)=>n+l.q,0)<4)throw Error('SUPPORTME須同一訂單購買合共4張或以上12月13日門票（單場或全日票均可）。');
  return {coupon:code,gross:lines.reduce((n,l)=>n+l.gross,0),discount:lines.reduce((n,l)=>n+l.discount,0),amount:lines.reduce((n,l)=>n+l.amount,0),lines};
 }
@@ -174,4 +175,4 @@ function festivalSelectionError(products){
  return '';
 }
 function festivalResourceUnits(products,resource){return products.reduce((n,k)=>n+(resource==='CREATOR_DAY1_POOL'?Number(k==='CREATOR_PASS'||k==='DAY1_PASS'):resource==='CREATOR_DAY2_POOL'?Number(k==='CREATOR_PASS'||k==='DAY2_PASS'):Number(k===resource||festivalCovered(k).includes(resource))),0);}
-window.FESTIVAL_PROGRAMS=FESTIVAL_PROGRAMS;window.festivalQuote=festivalQuote;window.festivalEducationPrices=festivalEducationPrices;window.festivalCovered=festivalCovered;window.festivalSelectionError=festivalSelectionError;
+window.FESTIVAL_PROGRAMS=FESTIVAL_PROGRAMS;window.festivalQuote=festivalQuote;window.festivalTuneinClass=festivalTuneinClass;window.festivalEducationPrices=festivalEducationPrices;window.festivalCovered=festivalCovered;window.festivalSelectionError=festivalSelectionError;

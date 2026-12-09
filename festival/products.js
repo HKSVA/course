@@ -81,7 +81,7 @@ const FESTIVAL_PROGRAMS = {
   "arrival": "請參加者至少提早於活動前10分鐘到達登記"
  },
  "LIVE_D2": {
-  "name": "MUSIC LIVE《廣東歌：創作力》",
+  "name": "MUSIC LIVE《屬於我們的廣東歌》",
   "date": "2026年12月12日（六）",
   "time": "18:00",
   "price": 180,
@@ -142,6 +142,7 @@ const FESTIVAL_PROGRAMS = {
  }
 };
 function festivalEducationPrices(code){
+ if(code==='SVA360')return {DAY3_FULLPASS:360};
  const classes=['D1_VOCAL','D1_SONGWRITING','D1_LYRIC','D2_VOCAL_SCIENCE','D2_PERFORMANCE','D2_HARMONY'];
  if(code==='STUDENT')return Object.assign(Object.fromEntries(classes.map(sku=>[sku,200])),{DAY1_PASS:990,DAY2_PASS:990,CREATOR_PASS:1980,DAY3_CONCERT:190,DAY3_FINAL:190,DAY3_FULLPASS:380});
  if(['CUHK','BUHK','CITYU','HANGOUT','HKUST','HKMU','EDU','U60','SYU','HSU','POLYU','HKU'].includes(code))return Object.assign(Object.fromEntries(classes.map(sku=>[sku,240])),{DAY1_PASS:1188,DAY2_PASS:1188,CREATOR_PASS:2376});

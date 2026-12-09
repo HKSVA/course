@@ -100,7 +100,7 @@ const FESTIVAL_PROGRAMS = {
   "arrival": ""
  },
  "DAY3_CONCERT": {
-  "name": "流行聲學系《廣東歌：非賣品》音樂會",
+  "name": "流行聲樂系《廣東歌：非賣品》音樂會｜CANTOPOP DISCO",
   "date": "2026年12月13日（日）",
   "time": "19:00–22:00",
   "price": 380,
@@ -175,4 +175,4 @@ function festivalSelectionError(products){
  return '';
 }
 function festivalResourceUnits(products,resource){return products.reduce((n,k)=>n+(resource==='CREATOR_DAY1_POOL'?Number(k==='CREATOR_PASS'||k==='DAY1_PASS'):resource==='CREATOR_DAY2_POOL'?Number(k==='CREATOR_PASS'||k==='DAY2_PASS'):Number(k===resource||festivalCovered(k).includes(resource))),0);}
-window.FESTIVAL_PROGRAMS=FESTIVAL_PROGRAMS;window.festivalQuote=festivalQuote;window.festivalTuneinClass=festivalTuneinClass;window.festivalEducationPrices=festivalEducationPrices;window.festivalCovered=festivalCovered;window.festivalSelectionError=festivalSelectionError;
+window.FESTIVAL_PROGRAMS=FESTIVAL_PROGRAMS;window.festivalQuote=festivalQuote;window.festivalQuantityLimit=festivalQuantityLimit;window.festivalTuneinClass=festivalTuneinClass;window.festivalEducationPrices=festivalEducationPrices;window.festivalCovered=festivalCovered;window.festivalSelectionError=festivalSelectionError;

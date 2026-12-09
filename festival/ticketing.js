@@ -29,7 +29,7 @@
 
  const utm=new URLSearchParams(location.search);if(['utm_source','utm_medium','utm_campaign','utm_content','utm_term','campaign_id','adset_id','ad_id'].some(k=>utm.has(k)))['utm_source','utm_medium','utm_campaign','utm_content','utm_term','campaign_id','adset_id','ad_id'].forEach(k=>{try{sessionStorage.removeItem('festival_'+k)}catch(_){}});['utm_source','utm_medium','utm_campaign','utm_content','utm_term','campaign_id','adset_id','ad_id'].forEach(k=>{try{if(utm.has(k))sessionStorage.setItem('festival_'+k,utm.get(k).slice(0,120))}catch(_){}});
  function selected(){return (pass.checked?['CREATOR_PASS']:[]).concat(choices.filter(c=>c.checked).map(c=>c.value))}
- function quantity(sku){const value=Number(quantityInputs.find(x=>x.dataset.quantity===sku)?.value||1);return Number.isInteger(value)&&value>=1&&value<=6?value:1}
+ function quantity(sku){const value=Number(quantityInputs.find(x=>x.dataset.quantity===sku)?.value||1);return Number.isInteger(value)&&value>=1&&value<=window.festivalQuantityLimit(sku)?value:1}
  function quote(){return window.festivalQuote(selected(),Object.fromEntries(selected().map(k=>[k,quantity(k)])),coupon)}
  function amountFor(){return quote().amount}
  function selectionLock(locked=false){pass.disabled=locked;const active=selected();choices.forEach(c=>{const covered=active.some(k=>k!==c.value&&(k==='CREATOR_PASS'&&['DAY1_PASS','DAY2_PASS'].includes(c.value)||window.festivalCovered(k).includes(c.value)));c.disabled=locked||covered;if(covered)c.checked=false});quantityInputs.forEach(q=>q.disabled=locked||!selected().includes(q.dataset.quantity));[couponInput,applyCoupon,clearCoupon].forEach(x=>x.disabled=locked);}

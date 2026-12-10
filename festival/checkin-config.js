@@ -1,2 +1,3 @@
-// Fill in the NEW check-in Web App /exec URL; leave the existing sales config.js unchanged.
-window.FESTIVAL_CONFIG={endpoint:'PASTE_NEW_CHECKIN_WEB_APP_EXEC_URL_HERE'};
+window.FESTIVAL_CONFIG = {
+  endpoint: 'https://script.google.com/macros/s/AKfycbyN-gwV0AGTM93xZHo00Kid4d0k6xOSSXIPTsDh2G3ZzzHsdQZJrOLnk6XLJT-jxOkvnw/exec'
+};

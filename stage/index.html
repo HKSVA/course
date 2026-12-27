@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://hksva.com/stage/">
 <meta property="og:title" content="舞台演繹力｜Crystal 張紋嘉 · 18–20 JAN 2027">
 <meta property="og:description" content="從劇場訓練到舞台演唱。三晚共 9 小時，2027 年 1 月 10 日截止報名。">
-<meta property="og:image" content="https://hksva.com/stage/coach.webp">
+<meta property="og:image" content="https://hksva.com/stage/coach-live.webp">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script>
@@ -52,6 +52,8 @@ button:disabled{opacity:.65;cursor:wait}.panel .price{border-color:#b3bdb7;margi
 .panel .price strong{color:var(--green)}#enrol .panel .msg{color:#184936;font-weight:700;overflow-wrap:anywhere}
 .panel details{margin-top:12px;background:white;padding:13px;font-size:15px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:bold}.panel img{display:block;width:130px;margin-top:8px}.panel a:not(.cta){color:#195843;text-decoration:underline}
 @media(max-width:700px){h1 span{font-size:clamp(25px,7vw,41px)}.teacher small{font-size:11px}.tag{letter-spacing:.05em}.teacher{gap:7px}.panel{margin-inline:-6px}.links{gap:0}nav img{width:121px}header .cta{margin-top:18px}.body{gap:26px}}
+.teacher:before{display:none}.teacher .portrait{object-fit:cover;object-position:50% 28%;border-radius:50%;border:1px solid #fff6}.teacher small{display:block;margin-top:3px}.shot{aspect-ratio:1.55;object-position:50% 28%}.scene img{object-position:50% 24%}
+@media(max-width:700px){.teacher .portrait{width:58px;height:58px}.teacher{gap:13px}.scene img{object-position:50% 22%}.shot{max-height:none;aspect-ratio:1.2}}
 </style></head>
 <body id="top">
 <nav aria-label="課程導覽"><a href="/"><img src="/assets/sva-header-h04-20261114.png" alt="SVA 聲音藝術學院首頁"></a><div class="links"><a href="#classes">課程內容</a><a href="#details">上課資料</a><a class="cta" href="#enrol">立即報名 ↓</a></div></nav>
@@ -60,7 +62,7 @@ button:disabled{opacity:.65;cursor:wait}.panel .price{border-color:#b3bdb7;margi
 <div class="tag">PERFORMER INTENSIVE　/　3-DAY WORKSHOP</div>
 <h1>舞台演繹力<span lang="en">STAGE PRESENCE<br><b>&amp;</b> PERFORMANCE</span></h1>
 <p class="lead">從劇場訓練到舞台演唱</p>
-<p class="teacher">Crystal 張紋嘉 <small>Performance Coach 演繹指導</small></p>
+<div class="teacher"><img class="portrait" src="/stage/crystal.webp" alt="Crystal 張紋嘉" width="72" height="72"><div>Crystal 張紋嘉 <small>Performance Coach 演繹指導</small></div></div>
 <a class="cta" href="#enrol">立即報名 Apply Now ↓</a>
 <p style="margin-top:12px;font-size:14px">2027 年 1 月 10 日截止報名</p>
 </header>
@@ -75,7 +77,7 @@ button:disabled{opacity:.65;cursor:wait}.panel .price{border-color:#b3bdb7;margi
 <p class="intro">一個眼神、一個呼吸、一個停頓，甚至靜靜地站着，都可以成為表演的語言。</p>
 <p class="intro">由演繹指導 Crystal 張紋嘉帶領，透過三日劇場訓練，從身體、感官及想像力出發，探索自己與歌曲之間的情感連結，將內在感受轉化為自然、真實而有感染力的舞台演繹。</p>
 <p class="intro"><strong>讓觀眾聽見你的聲音，也看見你。</strong></p>
-<img class="shot" src="/stage/coach.webp" loading="lazy" alt="舞台上的表演者手持咪高峰說話。"></div>
+<img class="shot" src="/stage/coach-live.webp" loading="lazy" alt="Crystal 張紋嘉在舞台上手持咪高峰。"></div>
 <div>
 <article><time datetime="2027-01-18">18<small>JAN</small></time><div><div class="mono">DAY 01 · MON</div><h3>身體與舞台動作</h3><div class="mono">BODY &amp; MOVEMENT</div><p>「唱歌表演時，雙手應該點樣放？」</p><ul><li>建立身體意識與空間感</li><li>減少舞台上的拘謹與不自然</li></ul></div></article>
 <article><time datetime="2027-01-19">19<small>JAN</small></time><div><div class="mono">DAY 02 · TUE</div><h3>感官與想像力</h3><div class="mono">SENSES &amp; IMAGINATION</div><p>「當你唱一首歌，你看見甚麼？」</p><ul><li>建立歌曲中的人物與情境</li><li>豐富演繹時的內在畫面</li></ul></div></article>
@@ -142,13 +144,14 @@ form.addEventListener('submit',async e=>{
  if(!/^\+?\d{8,15}$/.test(phone)){byId('phone').setCustomValidity('請輸入 8 至 15 位電話號碼');byId('phone').reportValidity();return}
  const id='STG-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();
  const amount=price(), option=tier.selectedOptions[0].textContent;
+ // v3.2 workshops use sheetTab and the final workshop price. courseKey is for the regular course catalogue.
  const code='W01Q';
  const data={name:byId('student').value.trim(),phone,email:byId('email').value.trim(),
- course,courseKey:code,courseId:code,sessionKey:code,session:'18–20 JAN 2027 · 19:30–22:30 HKT',
- sheetTab:'WS - 舞台演繹力',enrolmentType:'Workshop',status:tier.value==='General'?'General':tier.value==='SVA'?'Alumni':'Student',
+ course,courseId:code,session:'18–20 JAN 2027 · 19:30–22:30 HKT',
+ sheetTab:'WS - 舞台演繹力',enrolmentType:'Workshop',status:tier.value==='General'?'General':tier.value==='SVA'?'SVA Student':'Student',
  registrationId:id,studentId:'',submittedAt:new Date().toISOString(),paymentStatus:'Pending',registrationStatus:'Pending',
  price:amount,finalAmount:amount,originalPrice:2000,existingDiscount:2000-amount,couponCode:'',couponDiscount:0,
- remarks:[id,option,'Pending'].join(' · ')};
+ remarks:[id,option,amount===1800?'原價 HK$2,000 · 學生優惠 HK$200':'正價','Pending'].join(' · ')};
  const params=new URLSearchParams(location.search);
  for(const key of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id']){
  const v=params.get(key);if(v&&/^[\p{L}\p{N} _.-]{1,100}$/u.test(v))data[key]=v;

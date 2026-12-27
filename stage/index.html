@@ -54,15 +54,22 @@ button:disabled{opacity:.65;cursor:wait}.panel .price{border-color:#b3bdb7;margi
 @media(max-width:700px){h1 span{font-size:clamp(25px,7vw,41px)}.teacher small{font-size:11px}.tag{letter-spacing:.05em}.teacher{gap:7px}.panel{margin-inline:-6px}.links{gap:0}nav img{width:121px}header .cta{margin-top:18px}.body{gap:26px}}
 .teacher:before{display:none}.teacher .portrait{object-fit:cover;object-position:50% 28%;border-radius:50%;border:1px solid #fff6}.teacher small{display:block;margin-top:3px}.shot{aspect-ratio:1.55;object-position:50% 28%}.scene img{object-position:50% 24%}
 @media(max-width:700px){.teacher .portrait{width:58px;height:58px}.teacher{gap:13px}.scene img{object-position:50% 22%}.shot{max-height:none;aspect-ratio:1.2}}
+
+.teacher{width:fit-content}.teacher:hover{color:var(--mint)}
+.coach-bio{grid-template-columns:minmax(0, .72fr) minmax(0,1.28fr);align-items:center;border-top:1px solid #bec6c1}
+.coach-bio img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 24%}
+.coach-bio p{max-width:38em;color:#343a3b;line-height:1.9;margin-top:16px}
+.past{display:inline-flex;gap:14px;color:var(--green);font-weight:600;align-items:center;border-bottom:1px solid currentColor;padding:10px 0;margin-top:16px}.past:hover{color:var(--ink)}
+@media(max-width:850px){.coach-bio{grid-template-columns:1fr}.coach-bio img{aspect-ratio:1.28;max-height:400px;object-position:50% 26%}.past{font-size:14px;gap:8px}}
 </style></head>
 <body id="top">
-<nav aria-label="課程導覽"><a href="/"><img src="/assets/sva-header-h04-20261114.png" alt="SVA 聲音藝術學院首頁"></a><div class="links"><a href="#classes">課程內容</a><a href="#details">上課資料</a><a class="cta" href="#enrol">立即報名 ↓</a></div></nav>
+<nav aria-label="課程導覽"><a href="/"><img src="/assets/sva-header-h04-20261114.png" alt="SVA 聲音藝術學院首頁"></a><div class="links"><a href="#classes">課程內容</a><a href="#details">上課資料</a><a href="#coach">導師簡介</a><a class="cta" href="#enrol">立即報名 ↓</a></div></nav>
 <main><header>
 <div class="scene"><img src="/stage/stage.webp" alt="舞台上，演員坐在椅上，兩旁是觀眾的剪影。"></div>
 <div class="tag">PERFORMER INTENSIVE　/　3-DAY WORKSHOP</div>
 <h1>舞台演繹力<span lang="en">STAGE PRESENCE<br><b>&amp;</b> PERFORMANCE</span></h1>
 <p class="lead">從劇場訓練到舞台演唱</p>
-<div class="teacher"><img class="portrait" src="/stage/crystal.webp" alt="Crystal 張紋嘉" width="72" height="72"><div>Crystal 張紋嘉 <small>Performance Coach 演繹指導</small></div></div>
+<a href="#coach" class="teacher" aria-label="閱讀張紋嘉導師簡介"><img class="portrait" src="/stage/crystal.webp" alt="Crystal 張紋嘉" width="72" height="72"><div>Crystal 張紋嘉 <small>Performance Coach 演繹指導 ↓</small></div></a>
 <a class="cta" href="#enrol">立即報名 Apply Now ↓</a>
 <p style="margin-top:12px;font-size:14px">2027 年 1 月 10 日截止報名</p>
 </header>
@@ -85,6 +92,14 @@ button:disabled{opacity:.65;cursor:wait}.panel .price{border-color:#b3bdb7;margi
 </div></section>
 <section class="body light who"><div><div class="tag">IS THIS FOR YOU?</div><h2>如果你也想……</h2></div>
 <ul><li>擺脫舞台上的拘謹與尷尬</li><li>突破慣性的表演方式</li><li>加強與歌曲的情感連結</li><li>建立屬於自己的舞台風格</li></ul></section>
+<section class="body light coach-bio" id="coach" aria-labelledby="coach-name">
+<img src="/stage/crystal.webp" alt="張紋嘉 Crystal" width="1365" height="2048" loading="lazy">
+<div><div class="tag">導師簡介　/　PERFORMANCE COACH</div>
+<h2 id="coach-name">張紋嘉 Crystal</h2>
+<p>張紋嘉畢業於紐約電影學院電影戲劇課程，近年專注於舞台劇、電影及電視演出。多年來參與超過一百齣舞台劇及音樂劇，作品包括《下一站…正常》、《My Little Things in Life》及《會社人間》等，並曾與不同劇團及創作團隊合作。</p>
+<p>影視作品包括 ViuTV《出租大叔》、《弊傢夥！我要去祓魔》、《大叔的愛》及電影《緣路山旮旯》等。近年亦積極投入小劇場，現為 SVA 聲音藝術學院演繹指導及聲樂導師。</p>
+<a class="past" href="https://hksva.com/theatre" target="_blank" rel="noopener noreferrer">過往課程｜Voices Meet Theatre <span aria-hidden="true">↗</span></a>
+</div></section>
 <section class="body" id="enrol">
 <div><div class="tag">PERFORMER INTENSIVE　/　ENROLMENT</div><h2>舞台演繹力｜報名</h2>
 <p>2027 年 1 月 18、19、20 日 · Crystal 張紋嘉<br>學費包含完整三日工作坊，不設單堂報名。</p>

@@ -105,7 +105,7 @@ button:disabled{opacity:.65;cursor:wait}.panel .price{border-color:#b3bdb7;margi
 <p>2027 年 1 月 18、19、20 日 · Crystal 張紋嘉<br>學費包含完整三日工作坊，不設單堂報名。</p>
 <div class="price" style="margin-top:22px">正價 Standard<strong>HK$2,000</strong></div>
 <div class="price"><div>學生優惠 Student · 10% OFF<em>SVA 學生、中學生及大專生</em></div><strong>HK$1,800</strong></div>
-<div class="note"><b>截止報名 · 2027 年 1 月 10 日</b>提交後請於 24 小時內以 FPS 或銀行轉帳付款，再經 WhatsApp 提交單據。SVA 核實款項及名額後會另行確認學位。</div></div>
+<div class="note"><b>截止報名 · 2027 年 1 月 10 日</b>提交後請於 24 小時內以 FPS 或銀行轉帳付款，再按頁面指示提交單據。SVA 核實款項及名額後會另行確認學位。</div></div>
 <div class="panel">
 <form id="application" method="post" action="#enrol">
 <h3>報名表 Application</h3>
@@ -126,8 +126,9 @@ button:disabled{opacity:.65;cursor:wait}.panel .price{border-color:#b3bdb7;margi
 <div role="status" tabindex="-1" id="statusBox" hidden>
 <h3 id="result"></h3><p class="msg" id="reference"></p>
 <div id="payment" hidden>
-<p>學位待確認。請於提交後 24 小時內付款，並將付款單據連同報名編號經 WhatsApp 傳送至 SVA。</p>
+<p id="payNote">學位待確認。請於提交後 24 小時內付款，並將付款單據連同報名編號經 WhatsApp 傳送至 SVA。</p>
 <details open><summary>FPS 轉數快／銀行轉帳</summary>FPS 轉數快 · 124418161<br>恒生銀行 Hang Seng · Bank Code：024<br>Guddy's Vocal Studio · 242-436046-001</details>
+<div id="receiptSlot"></div>
 </div>
 <a id="contact" class="cta" href="https://wa.me/85268984558" target="_blank" rel="noopener noreferrer">WhatsApp 提交單據 →</a>
 <p>如已付款，請勿重複付款。查詢電話 <a href="https://wa.me/85268984558" rel="noreferrer">6898 4558</a></p>
@@ -148,6 +149,22 @@ function refresh(){displayFee();if(!busy&&isClosed())close()}
 tier.addEventListener('change',displayFee);
 window.addEventListener('pageshow',refresh);
 byId('phone').addEventListener('input',e=>e.target.setCustomValidity(''));
+function showReceipt(id,token){
+ const slot=byId('receiptSlot');if(!slot)return;
+ const frame=document.createElement('iframe');
+ frame.title='上載付款單據';frame.setAttribute('sandbox','allow-scripts');frame.referrerPolicy='no-referrer';
+ frame.style.cssText='display:block;width:100%;height:380px;border:none;margin-top:18px';
+ frame.src='/stage/proof/';
+ frame.onload=()=>frame.contentWindow.postMessage(id+'.'+token,'*');
+ window.addEventListener('message',e=>{
+ if(e.source!==frame.contentWindow||e.data!=='stage-proof-received')return;
+ byId('result').textContent='已提交單據 · 待核實';byId('payNote').hidden=true;
+ byId('payment').querySelector('details').hidden=true;byId('contact').hidden=true;frame.style.height='145px';
+ });
+ byId('payNote').textContent='請於 24 小時內付款並在下方上載單據。稍後亦可使用確認電郵內的專屬連結。';
+ byId('contact').textContent='無法上載？WhatsApp 交單 →';
+ slot.append(frame);
+}
 function trackLead(id){
  try{if(typeof fbq==='function')fbq('track','Lead',{content_name:'Stage Presence & Performance',content_ids:['stage'],content_type:'course'},{eventID:id})}catch{}
 }
@@ -174,17 +191,17 @@ form.addEventListener('submit',async e=>{
  busy=true;form.querySelectorAll('input,select,button').forEach(el=>el.disabled=true);
  button.textContent='提交中…';
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),22000);
- let saved=false;
+ let saved=false,uploadToken='';
  try{
  const res=await fetch('https://script.google.com/macros/s/AKfycbylMatG6GUvgeEbx-i3Vr12ttMGMzqMNc_a1M5c57lUzC_-7ciu_L4irxKmNmCDgLMP/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
- if(res.ok){const response=await res.json();saved=response.success===true}
+ if(res.ok){const response=await res.json();saved=response.success===true;if(response.registrationId===id&&/^[a-f0-9]{64}$/.test(response.uploadToken))uploadToken=response.uploadToken}
  }catch{}finally{clearTimeout(timer)}
  form.hidden=true;info.hidden=false;
  byId('result').textContent=saved?'已收到報名資料 · 待付款':'未能確認收件，請先聯絡 SVA';
  byId('reference').textContent='報名參考編號 '+id+' · '+option;
  const msg='你好 SVA，我想跟進舞台演繹力（18–20 JAN 2027） · '+id+' · '+option;
  byId('contact').href='https://wa.me/85268984558?text='+encodeURIComponent(msg+(saved?'，以下是付款單據。':'，請先核對報名紀錄及付款安排。'));
- if(saved){byId('payment').hidden=false;trackLead(id)}
+ if(saved){byId('payment').hidden=false;trackLead(id);if(uploadToken)showReceipt(id,uploadToken)}
  else{byId('contact').textContent='WhatsApp 核對報名 →';byId('reference').append('。請勿重複提交或付款，請以參考編號向 SVA 查詢。')}
  info.focus();info.scrollIntoView({block:'center'});
 });
